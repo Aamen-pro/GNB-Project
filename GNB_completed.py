@@ -452,21 +452,3 @@ sklearn_predictions = sklearn_model.predict(X_test_scaled)
 agreement = np.mean(y_pred == sklearn_predictions) * 100
 print('Prediction agreement:', agreement, '%')
 
-# Task 7: Short questions
-print('\nTask 7: Short questions')
-answers = [
-    ('Why is the classifier called naive?',
-     'It is called naive because it assumes that features are conditionally independent given the class. This assumption can be false, for example tumor radius and perimeter are related measurements. Even when the assumption is not fully true, the classifier can still perform well.'),
-    ('Why can P(x) be ignored?',
-     'For a given sample, P(x) is the same for every candidate class. Therefore, maximizing the posterior is equivalent to maximizing P(x|c)P(c), without computing the common denominator.'),
-    ('What happens with zero variance without smoothing?',
-     'The Gaussian formula divides by the variance, and its logarithm also becomes undefined when the variance is zero. Adding variance smoothing provides a small positive value and avoids this problem.'),
-    ('How is GNB related to QDA?',
-     'Both classifiers model class-conditional feature distributions using Gaussian distributions and can produce quadratic decision boundaries. QDA estimates a full covariance matrix per class, while GNB assumes conditional independence and uses diagonal covariance matrices.'),
-    ('What is the time complexity?',
-     'Training takes O(nd) to compute the class-wise feature statistics (with the class grouping included in the overall data pass). Predicting one sample takes O(kd), since d features are evaluated for each of k classes.'),
-]
-
-for question, answer in answers:
-    print('\n' + question)
-    print(answer)
